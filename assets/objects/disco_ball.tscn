@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://do187h2g4utgu"]
+
+[ext_resource type="Texture2D" uid="uid://ch622fl0vx0me" path="res://assets/objects/discoball-Sheet.png" id="1_p2dp6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wekkb"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aid7o"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kg38"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i7bh"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yblm3"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nc5ab"]
+atlas = ExtResource("1_p2dp6")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aid7o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wekkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aid7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kg38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i7bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yblm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nc5ab")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dykbm"]
+offsets = PackedFloat32Array(0, 0.311688, 0.714286)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0.745098, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wekkb"]
+gradient = SubResource("Gradient_dykbm")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.490826, 0.495413)
+
+[node name="DiscoBall" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_aid7o")
+autoplay = "default"
+frame = 1
+frame_progress = 0.728954
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1, 15)
+energy = 0.5
+texture = SubResource("GradientTexture2D_wekkb")

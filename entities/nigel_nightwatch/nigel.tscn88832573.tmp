@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://d2j84csakir0p"]
+
+[ext_resource type="Script" uid="uid://ckdwv7x054l04" path="res://entities/nigel_nightwatch/nigel.gd" id="1_8hfel"]
+[ext_resource type="Texture2D" uid="uid://c6ghd3a827vnn" path="res://entities/nigel_nightwatch/nigel.png" id="1_wp6gh"]
+[ext_resource type="Script" uid="uid://bo2sfbkqk7wna" path="res://misc/state_machine/StateMachine.gd" id="3_8hfel"]
+[ext_resource type="Script" uid="uid://c14nnj4tupf2h" path="res://entities/nigel_nightwatch/states/Idle.gd" id="4_mosya"]
+[ext_resource type="Script" uid="uid://c1hrd8l8or7ws" path="res://entities/nigel_nightwatch/states/Move.gd" id="5_mosya"]
+[ext_resource type="Script" uid="uid://dso8lpqik0kx2" path="res://entities/nigel_nightwatch/states/Shoot.gd" id="6_8hfel"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b02qn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wp6gh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu7cp"]
+size = Vector2(12, 31)
+
+[node name="Nigel" type="CharacterBody2D"]
+collision_mask = 10
+script = ExtResource("1_8hfel")
+
+[node name="animations" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_b02qn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_nu7cp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="state_machine" type="Node" parent="."]
+script = ExtResource("3_8hfel")
+
+[node name="Idle" type="Node" parent="state_machine" node_paths=PackedStringArray("move_state", "shoot_state")]
+script = ExtResource("4_mosya")
+move_state = NodePath("../Move")
+shoot_state = NodePath("../Shoot")
+
+[node name="Move" type="Node" parent="state_machine" node_paths=PackedStringArray("idle_state", "shoot_state")]
+script = ExtResource("5_mosya")
+idle_state = NodePath("../Idle")
+shoot_state = NodePath("../Shoot")
+
+[node name="Shoot" type="Node" parent="state_machine" node_paths=PackedStringArray("idle_state", "move_state")]
+script = ExtResource("6_8hfel")
+idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")

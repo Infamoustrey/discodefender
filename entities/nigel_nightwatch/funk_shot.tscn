@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://vh63q28ojxee"]
+
+[ext_resource type="Script" uid="uid://b5tkeshkhwxiy" path="res://entities/nigel_nightwatch/funk_shot.gd" id="1_2a6ds"]
+[ext_resource type="Texture2D" uid="uid://d01weo2yllpbm" path="res://entities/nigel_nightwatch/funk_shot.png" id="1_qcnhd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2a6ds"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qcnhd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kcoi"]
+radius = 4.0
+height = 14.0
+
+[node name="FunkShot" type="CharacterBody2D" groups=["player_projectile"]]
+collision_layer = 4
+collision_mask = 26
+script = ExtResource("1_2a6ds")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_2a6ds")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_0kcoi")

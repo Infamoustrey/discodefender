@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogicStyle" load_steps=5 format=3 uid="uid://bx1c04u2vepxt"]
+
+[ext_resource type="PackedScene" uid="uid://w2erlm546o27" path="res://misc/DialogicStyle/CustomStyle/custom_style.tscn" id="1_b7o20"]
+[ext_resource type="Script" uid="uid://cbkj0imr133f" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="1_li21x"]
+[ext_resource type="Script" uid="uid://dqbf1ks88vf4l" path="res://addons/dialogic/Resources/dialogic_style.gd" id="9_opjyr"]
+
+[sub_resource type="Resource" id="Resource_116f3"]
+script = ExtResource("1_li21x")
+scene = ExtResource("1_b7o20")
+overrides = {}
+
+[resource]
+script = ExtResource("9_opjyr")
+name = "Disco"
+layer_list = Array[String]([])
+layer_info = {
+"": SubResource("Resource_116f3")
+}
+base_overrides = {}
+layers = Array[ExtResource("1_li21x")]([])
+metadata/_latest_layer = ""

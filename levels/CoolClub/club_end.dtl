@@ -1,0 +1,8 @@
+[music path="res://assets/music/shiny_shoes.mp3" fade="0.0" volume="0.0"]
+nigel: Sho' nuff, that oughta be the last of them suckas.
+leon_lux: Right on! Da club be safe and da party be rollin' strong!
+leon_lux: You laid it down smooth and showed them jive turkeys what’s what, baby!
+nigel: No sweat, always glad t’ lend a hand, dig?
+[clear time="0.0"]
+do SceneTransitionManager.change_scene("res://levels/Main Menu/main_menu.tscn")
+- 

@@ -1,0 +1,11 @@
+[music path="res://assets/music/workin_the_beat.mp3" fade="0.0" volume="0.0"]
+nigel: Sho'nuff, dis joint be real chill, dig?
+leon_lux: True dat! What’s got you slidin’ through this scene, baby?
+nigel: Just cruisin’ for a funky good time, ya dig?
+leon_lux: Then you in the right groove, baby! This where the party’s-
+jive_turkey: Yo!
+jive_turkey: This place sucks!
+leon_lux: Aw snap! We got us a jive turkey up in here—killin’ the vibe!
+nigel: Stay cool, baby—I’ll handle these jive turkeys and bring the funk back!
+jive_turkey: You wanna toss hands bro? Let's Go!
+[signal arg="start_waves"]

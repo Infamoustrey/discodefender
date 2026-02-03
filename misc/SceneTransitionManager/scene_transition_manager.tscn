@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpnxv6uao43o"]
+
+[ext_resource type="Script" uid="uid://d2abedgm7ft4w" path="res://misc/SceneTransitionManager/scene_transition_manager.gd" id="1_dvt7w"]
+
+[node name="SceneTransitionManager" type="Node2D"]
+script = ExtResource("1_dvt7w")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="FadeRect" type="ColorRect" parent="Canvas"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 320.0
+offset_bottom = 184.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

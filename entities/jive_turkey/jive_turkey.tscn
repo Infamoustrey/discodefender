@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://enfuh2lmpji2"]
+
+[ext_resource type="Texture2D" uid="uid://kkd0phk8eivc" path="res://entities/jive_turkey/jive_turkey.png" id="1_8wrqv"]
+[ext_resource type="Script" uid="uid://csuwsi5r4kwn5" path="res://entities/jive_turkey/jive_turkey.gd" id="1_35uko"]
+[ext_resource type="Script" uid="uid://bo2sfbkqk7wna" path="res://misc/state_machine/StateMachine.gd" id="3_pli3k"]
+[ext_resource type="Script" uid="uid://4tyt36631qxn" path="res://entities/jive_turkey/states/Patrol.gd" id="4_pli3k"]
+[ext_resource type="Script" uid="uid://br14wvk7rlp0j" path="res://entities/jive_turkey/states/Hit.gd" id="5_3cwt0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0nn4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8wrqv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_35uko"]
+radius = 7.0
+
+[node name="JiveTurkey" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 21
+script = ExtResource("1_35uko")
+
+[node name="animations" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_r0nn4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_35uko")
+
+[node name="state_machine" type="Node" parent="." node_paths=PackedStringArray("starting_state")]
+script = ExtResource("3_pli3k")
+starting_state = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="state_machine"]
+script = ExtResource("4_pli3k")
+
+[node name="find_new_target_timer" type="Timer" parent="state_machine/Patrol"]
+wait_time = 10.0
+
+[node name="Hit" type="Node" parent="state_machine"]
+script = ExtResource("5_3cwt0")

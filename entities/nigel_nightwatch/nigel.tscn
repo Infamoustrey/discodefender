@@ -1,0 +1,123 @@
+[gd_scene load_steps=15 format=3 uid="uid://d2j84csakir0p"]
+
+[ext_resource type="Script" uid="uid://ckdwv7x054l04" path="res://entities/nigel_nightwatch/nigel.gd" id="1_8hfel"]
+[ext_resource type="Texture2D" uid="uid://c6ghd3a827vnn" path="res://entities/nigel_nightwatch/nigel.png" id="1_wp6gh"]
+[ext_resource type="Texture2D" uid="uid://dbybyo2jxbywk" path="res://entities/nigel_nightwatch/nigel_death.png" id="2_mst73"]
+[ext_resource type="Script" uid="uid://bo2sfbkqk7wna" path="res://misc/state_machine/StateMachine.gd" id="3_8hfel"]
+[ext_resource type="Texture2D" uid="uid://65air2wudeio" path="res://entities/nigel_nightwatch/nigel_hit.png" id="3_wwi8y"]
+[ext_resource type="Script" uid="uid://c14nnj4tupf2h" path="res://entities/nigel_nightwatch/states/Idle.gd" id="4_mosya"]
+[ext_resource type="Script" uid="uid://c1hrd8l8or7ws" path="res://entities/nigel_nightwatch/states/Move.gd" id="5_mosya"]
+[ext_resource type="Script" uid="uid://dso8lpqik0kx2" path="res://entities/nigel_nightwatch/states/Shoot.gd" id="6_8hfel"]
+[ext_resource type="Script" uid="uid://ded6f2xcf8iw0" path="res://entities/nigel_nightwatch/states/Hit.gd" id="7_svcrj"]
+[ext_resource type="Script" uid="uid://cx1xciw42exig" path="res://entities/nigel_nightwatch/states/Slide.gd" id="9_jt6cg"]
+[ext_resource type="AudioStream" uid="uid://c78r6u7fl6jph" path="res://assets/sound_effects/record_scratch.ogg" id="11_6ohp0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b02qn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mst73")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wwi8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_wp6gh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wwi8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_wp6gh")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wp6gh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu7cp"]
+size = Vector2(12, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jt6cg"]
+size = Vector2(14, 34)
+
+[node name="Nigel" type="CharacterBody2D" groups=["player"]]
+collision_mask = 26
+script = ExtResource("1_8hfel")
+
+[node name="animations" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_b02qn")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_nu7cp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("RectangleShape2D_jt6cg")
+
+[node name="state_machine" type="Node" parent="." node_paths=PackedStringArray("starting_state")]
+script = ExtResource("3_8hfel")
+starting_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="state_machine" node_paths=PackedStringArray("move_state", "shoot_state")]
+script = ExtResource("4_mosya")
+move_state = NodePath("../Move")
+shoot_state = NodePath("../Shoot")
+
+[node name="Move" type="Node" parent="state_machine" node_paths=PackedStringArray("idle_state", "shoot_state", "slide_state")]
+script = ExtResource("5_mosya")
+idle_state = NodePath("../Idle")
+shoot_state = NodePath("../Shoot")
+slide_state = NodePath("../Slide")
+
+[node name="Shoot" type="Node" parent="state_machine" node_paths=PackedStringArray("idle_state", "move_state")]
+script = ExtResource("6_8hfel")
+idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
+
+[node name="cooldown_timer" type="Timer" parent="state_machine/Shoot"]
+one_shot = true
+
+[node name="Hit" type="Node" parent="state_machine" node_paths=PackedStringArray("idle_state")]
+script = ExtResource("7_svcrj")
+idle_state = NodePath("../Idle")
+
+[node name="recovery_timer" type="Timer" parent="state_machine/Hit"]
+one_shot = true
+
+[node name="Slide" type="Node" parent="state_machine" node_paths=PackedStringArray("move_state")]
+script = ExtResource("9_jt6cg")
+move_state = NodePath("../Move")
+
+[node name="dash_timer" type="Timer" parent="state_machine/Slide"]
+one_shot = true
+
+[node name="death_timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_6ohp0")
+
+[node name="DeathMusic" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="timeout" from="death_timer" to="." method="_on_death_timer_timeout"]

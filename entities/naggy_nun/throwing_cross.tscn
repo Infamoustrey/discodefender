@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://i0rtap4c1hp3"]
+
+[ext_resource type="Texture2D" uid="uid://t43ocsf8xs1v" path="res://entities/naggy_nun/throwing_cross.png" id="1_glh47"]
+[ext_resource type="Script" uid="uid://dde0o68f8mljj" path="res://entities/naggy_nun/throwing_cross.gd" id="1_mr6lp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mr6lp"]
+radius = 4.0
+
+[sub_resource type="Gradient" id="Gradient_mr6lp"]
+offsets = PackedFloat32Array(0, 0.25974, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.772549, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ksbs7"]
+gradient = SubResource("Gradient_mr6lp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="ThrowingCross" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1_mr6lp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_mr6lp")
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("1_glh47")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(0.339844, 0.328974)
+texture = SubResource("GradientTexture2D_ksbs7")

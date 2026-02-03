@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3 uid="uid://dlxy5s2bdgdjx"]
+
+[ext_resource type="Script" uid="uid://vagypotab70y" path="res://levels/Main Menu/main_menu.gd" id="1_8dj7v"]
+[ext_resource type="PackedScene" uid="uid://do187h2g4utgu" path="res://assets/objects/disco_ball.tscn" id="1_8v3um"]
+[ext_resource type="FontFile" uid="uid://dh2yuode8qg6c" path="res://assets/fonts/SuperDisco-z83e4.ttf" id="1_lvke2"]
+[ext_resource type="Texture2D" uid="uid://3q03rr0ghraf" path="res://assets/light/cone.png" id="2_lk72l"]
+[ext_resource type="Script" uid="uid://bcq7t77dj6vt1" path="res://levels/CoolClub/dance_floor_lights.gd" id="2_y6a5n"]
+[ext_resource type="Texture2D" uid="uid://ddihxlf8l2na3" path="res://interface/button.png" id="5_ini6x"]
+[ext_resource type="Texture2D" uid="uid://dwmjwfu8pcfha" path="res://interface/button_pressed.png" id="6_87p7g"]
+[ext_resource type="Texture2D" uid="uid://ytu0l8qjoeg7" path="res://interface/button_hover.png" id="7_8rg2i"]
+[ext_resource type="AudioStream" uid="uid://dlh3a4fvhdava" path="res://assets/music/title_screen.mp3" id="8_8450t"]
+
+[sub_resource type="Gradient" id="Gradient_et4j6"]
+offsets = PackedFloat32Array(0.311688, 1)
+colors = PackedColorArray(0.0627451, 0.0392157, 0.117647, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lvke2"]
+gradient = SubResource("Gradient_et4j6")
+fill_from = Vector2(0, 1)
+
+[node name="MainMenu" type="Node2D" groups=["level"]]
+script = ExtResource("1_8dj7v")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+energy = 0.3
+blend_mode = 1
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+position = Vector2(160.5, 89.5)
+scale = Vector2(4.98438, 2.79688)
+texture = SubResource("GradientTexture2D_lvke2")
+
+[node name="DiscoBall" parent="." instance=ExtResource("1_8v3um")]
+position = Vector2(159, 23)
+
+[node name="Spotlights" type="Node" parent="."]
+script = ExtResource("2_y6a5n")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Spotlights"]
+position = Vector2(40, 64)
+rotation = 0.00187165
+texture = ExtResource("2_lk72l")
+
+[node name="PointLight2D" type="PointLight2D" parent="Spotlights"]
+position = Vector2(160, 104)
+texture = ExtResource("2_lk72l")
+
+[node name="PointLight2D3" type="PointLight2D" parent="Spotlights"]
+position = Vector2(288, 64)
+rotation = 0.00187165
+energy = 2.0
+texture = ExtResource("2_lk72l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 51.0
+offset_top = 65.0
+offset_right = 275.0
+offset_bottom = 127.0
+theme_override_fonts/normal_font = ExtResource("1_lvke2")
+theme_override_font_sizes/normal_font_size = 31
+text = "DISCO DEFENDER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="CanvasLayer/Control"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 121.0
+offset_top = 346.0
+offset_right = 185.0
+offset_bottom = 378.0
+texture_normal = ExtResource("5_ini6x")
+texture_pressed = ExtResource("6_87p7g")
+texture_hover = ExtResource("7_8rg2i")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/PlayButton"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 133.0
+offset_right = 65.0
+offset_bottom = 165.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("1_lvke2")
+text = "PLAY"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_8450t")
+autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/Control/PlayButton" to="." method="_on_play_button_pressed"]
